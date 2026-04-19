@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-base-100 text-base-content;
+	}
+}
+
+@layer components {
+	.gradient-text {
+		@apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+	}
+
+	.glass-card {
+		@apply bg-base-200/80 backdrop-blur-sm border border-white/5 rounded-2xl;
+	}
+
+	.section-pad {
+		@apply py-20 px-4 sm:px-6 lg:px-8;
+	}
+
+	.container-max {
+		@apply max-w-7xl mx-auto;
+	}
+}
