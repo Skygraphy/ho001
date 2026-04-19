@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
-import { RESEND_API_KEY, EMAIL_FROM, EMAIL_FROM_NAME } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 
-export const resend = new Resend(RESEND_API_KEY);
+export const resend = new Resend(env.RESEND_API_KEY);
 
 export async function sendOrderConfirmation(params: {
 	to: string;
@@ -30,7 +30,7 @@ export async function sendOrderConfirmation(params: {
 		.join('');
 
 	await resend.emails.send({
-		from: `${EMAIL_FROM_NAME} <${EMAIL_FROM}>`,
+		from: `${env.EMAIL_FROM_NAME} <${env.EMAIL_FROM}>`,
 		to: params.to,
 		subject: `Bestellung bestätigt – ${params.orderNumber}`,
 		html: `
@@ -74,7 +74,7 @@ export async function sendOrderConfirmation(params: {
       <a href="${orderUrl}" style="display:block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px">Bestellung verfolgen</a>
 
       <p style="text-align:center;color:#4a4a6a;font-size:12px;margin-top:32px">
-        PrintForge · Fragen? <a href="mailto:${EMAIL_FROM}" style="color:#6366f1">${EMAIL_FROM}</a>
+        PrintForge · Fragen? <a href="mailto:${env.EMAIL_FROM}" style="color:#6366f1">${env.EMAIL_FROM}</a>
       </p>
     </div>
   </div>
@@ -91,7 +91,7 @@ export async function sendShippingNotification(params: {
 	trackingUrl: string;
 }) {
 	await resend.emails.send({
-		from: `${EMAIL_FROM_NAME} <${EMAIL_FROM}>`,
+		from: `${env.EMAIL_FROM_NAME} <${env.EMAIL_FROM}>`,
 		to: params.to,
 		subject: `Ihre Bestellung ${params.orderNumber} wurde versendet!`,
 		html: `

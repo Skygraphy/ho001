@@ -1,21 +1,24 @@
 import { SignJWT, jwtVerify } from 'jose';
-import { JWT_SECRET } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import type { Cookies } from '@sveltejs/kit';
 
-const secret = new TextEncoder().encode(JWT_SECRET);
 const COOKIE_NAME = 'admin_session';
+
+function getSecret() {
+	return new TextEncoder().encode(env.JWT_SECRET);
+}
 
 export async function createSession(userId: string): Promise<string> {
 	return new SignJWT({ sub: userId })
 		.setProtectedHeader({ alg: 'HS256' })
 		.setExpirationTime('24h')
 		.setIssuedAt()
-		.sign(secret);
+		.sign(getSecret());
 }
 
 export async function verifySession(token: string): Promise<string | null> {
 	try {
-		const { payload } = await jwtVerify(token, secret);
+		const { payload } = await jwtVerify(token, getSecret());
 		return payload.sub ?? null;
 	} catch {
 		return null;

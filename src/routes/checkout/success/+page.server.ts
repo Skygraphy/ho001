@@ -5,7 +5,7 @@ import { orders, orderItems } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 import { generateOrderNumber, generateAccessToken } from '$lib/utils/pricing';
 import { sendOrderConfirmation } from '$lib/server/email';
-import { PUBLIC_BASE_URL } from '$env/static/public';
+import { env } from '$env/dynamic/public';
 import { redirect } from '@sveltejs/kit';
 import { formatCents } from '$lib/utils/pricing';
 
@@ -86,7 +86,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			total: formatCents(totalCents),
 			accessToken,
 			orderId: order.id,
-			baseUrl: PUBLIC_BASE_URL
+			baseUrl: env.PUBLIC_BASE_URL
 		});
 	} catch (e) {
 		console.error('Email error:', e);

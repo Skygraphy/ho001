@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
 import { stripe } from '$lib/server/stripe';
-import { STRIPE_WEBHOOK_SECRET } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import { db } from '$lib/server/db';
 import { orders } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
@@ -11,7 +11,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	let event;
 	try {
-		event = stripe.webhooks.constructEvent(body, signature, STRIPE_WEBHOOK_SECRET);
+		event = stripe.webhooks.constructEvent(body, signature, env.STRIPE_WEBHOOK_SECRET);
 	} catch {
 		return new Response('Invalid signature', { status: 400 });
 	}

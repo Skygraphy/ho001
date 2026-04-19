@@ -4,7 +4,6 @@ import { orders } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 import { fail, error } from '@sveltejs/kit';
 import { sendShippingNotification } from '$lib/server/email';
-import { PUBLIC_BASE_URL } from '$env/static/public';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const order = await db.query.orders.findFirst({

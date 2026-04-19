@@ -1,11 +1,10 @@
 import type { Actions, PageServerLoad } from './$types';
 import { stripe } from '$lib/server/stripe';
-import { STRIPE_PUBLISHABLE_KEY } from '$env/static/private';
-import { fail, redirect } from '@sveltejs/kit';
-import { PUBLIC_BASE_URL } from '$env/static/public';
+import { env } from '$env/dynamic/private';
+import { fail } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async () => {
-	return { stripeKey: STRIPE_PUBLISHABLE_KEY };
+	return { stripeKey: env.STRIPE_PUBLISHABLE_KEY };
 };
 
 export const actions: Actions = {

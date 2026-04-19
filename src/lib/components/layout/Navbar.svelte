@@ -47,7 +47,7 @@
 			</button>
 
 			<!-- Mobile hamburger -->
-			<button class="btn btn-ghost btn-circle md:hidden" onclick={() => mobileOpen = !mobileOpen}>
+			<button class="btn btn-ghost btn-circle md:hidden" onclick={() => mobileOpen = !mobileOpen} aria-label="Menü öffnen">
 				<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
 				</svg>

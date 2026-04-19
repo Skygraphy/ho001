@@ -41,8 +41,7 @@
 		<div class="border-t border-white/5 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
 			<p class="text-base-content/40 text-xs">© {new Date().getFullYear()} PrintForge. Alle Rechte vorbehalten.</p>
 			<div class="flex items-center gap-4">
-				<img src="/payment-icons.svg" alt="Zahlungsmethoden" class="h-6 opacity-50" style="display:none" />
-				<div class="flex gap-2 text-base-content/40">
+<div class="flex gap-2 text-base-content/40">
 					<svg class="w-8 h-5" viewBox="0 0 40 25" fill="currentColor" opacity="0.6">
 						<rect x="0" y="0" width="40" height="25" rx="4" fill="#1a1f71"/>
 						<text x="8" y="17" font-size="10" fill="white" font-weight="bold">VISA</text>
